@@ -237,6 +237,10 @@ Because real Indian SMB CRM records contain private customer PII, we engineered 
 | :---: | :---: |
 | ![Follow-up Assistant](docs/screenshots/05_followups.png) | ![Analytics Dashboard](docs/screenshots/06_analytics_dashboard.png) |
 
+| 30-Day Social Media Content Planner | AI Marketing Campaign Generator |
+| :---: | :---: |
+| ![Social Media Planner](docs/screenshots/07_social_planner.png) | ![Campaign Generator](docs/screenshots/08_campaign_generator.png) |
+
 ---
 
 ## 11. Challenges Faced
@@ -291,7 +295,7 @@ streamlit run frontend/app.py
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
-- **Pytest**: `9/9` automated API, CRUD, scoring, and export tests passing.
+- **Pytest**: `12/12` automated API, CRUD, scoring, security, and export tests passing.
 - **Streamlit `AppTest`**: `11/11` pages verified with zero exceptions.
 - **Jury Pitch Script**: See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the timed 3-minute stage script and 5 judge Q&As.
 - **Full Printable Documentation**: See [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) and [docs/AI_Business_Growth_Platform_Documentation.pdf](docs/AI_Business_Growth_Platform_Documentation.pdf).
