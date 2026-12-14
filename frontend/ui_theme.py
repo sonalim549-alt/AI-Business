@@ -10,19 +10,14 @@ from frontend.backend_bootstrap import ensure_backend_running
 APP_NAME = "AI Business Growth Platform"
 TAGLINE = "Capture. Score. Follow up. Grow."
 
-LOGO_SVG = """
-<svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="36" height="36" rx="10" fill="url(#gp_grad)"/>
-  <path d="M9 24L15 17L19.5 20.5L26.5 11.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M21.5 11.5H26.5V16.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <defs>
-    <linearGradient id="gp_grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F766E"/>
-      <stop offset="1" stop-color="#0284C7"/>
-    </linearGradient>
-  </defs>
-</svg>
-"""
+LOGO_SVG = (
+    '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<rect width="36" height="36" rx="10" fill="url(#gp_grad)"/>'
+    '<path d="M9 24L15 17L19.5 20.5L26.5 11.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<path d="M21.5 11.5H26.5V16.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<defs><linearGradient id="gp_grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#0F766E"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg>'
+)
 
 CUSTOM_CSS = """
 <style>
@@ -94,15 +89,9 @@ def render_brand_sidebar() -> dict | None:
 
     with st.sidebar:
         st.markdown(
-            f"""
-            <div class="gp-sidebar-brand">
-                {LOGO_SVG}
-                <div>
-                    <div class="gp-sidebar-title">{APP_NAME}</div>
-                    <div class="gp-sidebar-tag">{TAGLINE}</div>
-                </div>
-            </div>
-            """,
+            f'<div class="gp-sidebar-brand">{LOGO_SVG}'
+            f'<div><div class="gp-sidebar-title">{APP_NAME}</div>'
+            f'<div class="gp-sidebar-tag">{TAGLINE}</div></div></div>',
             unsafe_allow_html=True,
         )
 

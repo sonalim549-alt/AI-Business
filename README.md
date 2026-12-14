@@ -225,17 +225,17 @@ Because real Indian SMB CRM records contain private customer PII, we engineered 
 
 ## 10. Screenshots of the Application
 
-> *Run `.\run.ps1` and save live screenshots into `docs/screenshots/` to embed directly on GitHub & in your pitch deck:*
+| Home & Quick-Start Launchpad | 6-Click Guided Demo Flow |
+| :---: | :---: |
+| ![Home Launchpad](docs/screenshots/01_home.png) | ![Guided Demo](docs/screenshots/02_guided_demo.png) |
 
-| # | Screen | Highlights Shown |
-| :---: | :--- | :--- |
-| 1 | `docs/screenshots/01_home.png` | **GrowthPilot AI Home** — Brand banner, 4-pillar summary, Quick-Start Launchpad & live KPIs |
-| 2 | `docs/screenshots/02_guided_demo.png` | **6-Click Guided Demo** — Capture → Score → AI Follow-up → Reply → Won → Dashboard Deltas |
-| 3 | `docs/screenshots/03_lead_management.png` | **Lead Management** — 5-column Kanban board, Paste-Message AI extractor & CSV duplicate report |
-| 4 | `docs/screenshots/04_ai_lead_scoring.png` | **AI Lead Scoring** — Call Today priority list, 96.9% RF metrics & Plotly Feature Importance chart |
-| 5 | `docs/screenshots/05_followups.png` | **Automated Follow-ups** — Hinglish/Hindi drafts awaiting approval & 3-day Needs Attention queue |
-| 6 | `docs/screenshots/06_marketing_suite.png` | **Content, 30-Day Social & Campaigns** — RAG-grounded copy, festival calendar & A/B ad variants |
-| 7 | `docs/screenshots/07_analytics_dashboard.png` | **Business Analytics** — 6 Plotly charts, privacy-safe AI Insights, Before-vs-After & PDF Export |
+| Intelligent Lead Management | AI Lead Scoring & Call Today |
+| :---: | :---: |
+| ![Lead Management](docs/screenshots/03_lead_management.png) | ![AI Lead Scoring](docs/screenshots/04_ai_lead_scoring.png) |
+
+| Automated Multilingual Follow-ups | Business Analytics & AI Insights |
+| :---: | :---: |
+| ![Follow-up Assistant](docs/screenshots/05_followups.png) | ![Analytics Dashboard](docs/screenshots/06_analytics_dashboard.png) |
 
 ---
 
@@ -294,4 +294,4 @@ streamlit run frontend/app.py
 - **Pytest**: `9/9` automated API, CRUD, scoring, and export tests passing.
 - **Streamlit `AppTest`**: `11/11` pages verified with zero exceptions.
 - **Jury Pitch Script**: See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the timed 3-minute stage script and 5 judge Q&As.
-- **Full Printable Documentation**: See [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) and [docs/GrowthPilot_AI_Project_Documentation.pdf](docs/GrowthPilot_AI_Project_Documentation.pdf).
+- **Full Printable Documentation**: See [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) and [docs/AI_Business_Growth_Platform_Documentation.pdf](docs/AI_Business_Growth_Platform_Documentation.pdf).

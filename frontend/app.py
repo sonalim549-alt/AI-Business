@@ -24,21 +24,12 @@ if health is None:
 
 # Hero Banner
 st.markdown(
-    f"""
-    <div class="gp-hero">
-        <div style="display:flex; align-items:center; gap:14px;">
-            {LOGO_SVG}
-            <div>
-                <div class="gp-tagline">{TAGLINE}</div>
-                <h1>{APP_NAME}</h1>
-            </div>
-        </div>
-        <p style="margin-top:0.55rem;">
-            An all-in-one AI-Powered Business Growth &amp; Marketing Automation copilot built for Indian small businesses
-            (Real Estate &amp; Coaching Institutes) — turning raw WhatsApp/email inquiries into closed revenue.
-        </p>
-    </div>
-    """,
+    f'<div class="gp-hero">'
+    f'<div style="display:flex; align-items:center; gap:14px;">{LOGO_SVG}'
+    f'<div><div class="gp-tagline">{TAGLINE}</div><h1>{APP_NAME}</h1></div></div>'
+    f'<p style="margin-top:0.55rem;">An all-in-one AI-Powered Business Growth &amp; Marketing Automation copilot '
+    f'built for Indian small businesses (Real Estate &amp; Coaching Institutes) — turning raw WhatsApp/email '
+    f'inquiries into closed revenue.</p></div>',
     unsafe_allow_html=True,
 )
 
