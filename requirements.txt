@@ -16,7 +16,7 @@ plotly>=5.24.1
 
 # Data & Machine Learning
 pandas>=2.2.3
-numpy>=2.1.3
+numpy>=2.5.5
 scikit-learn==1.6.1; sys_platform == "win32"
 scikit-learn>=1.6.1; sys_platform != "win32"
 joblib>=1.4.2
