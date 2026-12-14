@@ -6,6 +6,14 @@
 
 ---
 
+## Executive Highlights: Accuracy, Scalability, Security & Flexibility
+- **Accuracy**: `96.9%` held-out test accuracy (`88.1%` 5-Fold CV accuracy, `100.0%` precision, `95.0%` recall, `1.000` ROC-AUC) on 13 strictly pre-conversion features with zero stage leakage, blended 55% ML + 45% configurable rules with one-line explainability.
+- **Scalability**: Decoupled FastAPI REST (`/api/v1/*`) + SQLAlchemy ORM + cached analytics; swap `DATABASE_URL` to PostgreSQL, APScheduler to Celery+Redis, and local vectors to `pgvector`/Pinecone with minimal code changes.
+- **Security & Privacy**: Zero hardcoded secrets (`.env` / Streamlit Secrets only), zero PII sent to Analytics AI Insights (aggregated stats only), mandatory human-in-the-loop approval before sending messages, Pydantic v2 validation, and rotating logs (`logs/growthpilot.log`).
+- **Flexibility**: Works for any SMB vertical via Business Profile + PDF/TXT RAG, JSON-editable scoring weights (`backend/scoring_config.json`), swappable Gemini/OpenAI/Demo LLMs, English/Hindi/Hinglish tones, CSV/PDF exports, and 1-command local, Docker, or Streamlit Cloud deployment.
+
+---
+
 ## 01. Project Overview
 GrowthPilot AI is an end-to-end **AI-Powered Business Growth & Marketing Automation Platform** designed to help Indian SMBs capture unstructured customer inquiries, prioritize high-intent prospects using explainable Machine Learning, automate human-approved multilingual follow-ups, generate brand-consistent marketing assets (blogs, 30-day social calendars, and A/B ad campaigns), and track revenue performance with privacy-safe AI insights.
 

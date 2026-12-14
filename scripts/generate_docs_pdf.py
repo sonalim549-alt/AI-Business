@@ -88,6 +88,29 @@ def generate_pdf() -> Path:
     pdf.cell(0, 7, "Capture. Score. Follow up. Grow.  |  Built for Indian SMBs (Real Estate & Coaching Institutes)", align="L", new_x="LMARGIN", new_y="NEXT")
     pdf.set_y(54)
 
+    # Executive Summary Box: Accuracy, Scalability, Security & Flexibility
+    pdf.set_fill_color(240, 253, 250)
+    pdf.set_draw_color(15, 118, 110)
+    pdf.set_font("Helvetica", "B", 10.5)
+    pdf.set_text_color(15, 118, 110)
+    pdf.cell(0, 7, "  Executive Highlights: Accuracy | Scalability | Security | Flexibility", border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 9.3)
+    pdf.set_text_color(30, 41, 59)
+    pdf.multi_cell(
+        pdf.epw,
+        5.0,
+        clean(
+            "- Accuracy: 96.9% Held-Out Test Acc (88.1% 5-Fold CV, 100% Precision, 95% Recall, 1.000 ROC-AUC), zero stage leakage.\n"
+            "- Scalability: Decoupled FastAPI REST (/api/v1/*) + SQLAlchemy ORM + caching; swap SQLite->PostgreSQL & APScheduler->Celery+Redis.\n"
+            "- Security & Privacy: Zero hardcoded secrets (.env/Secrets only), zero PII sent to AI Insights, mandatory human-in-the-loop approval, file logs.\n"
+            "- Flexibility: Any SMB vertical via Business Profile + PDF/TXT RAG, JSON scoring weights, Gemini/OpenAI/Demo toggle, English/Hindi/Hinglish, Docker/Streamlit Cloud."
+        ),
+        border=1,
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+    pdf.ln(2)
+
     # 01 Project Overview
     pdf.section_heading("01", "Project Overview")
     pdf.body_para(
