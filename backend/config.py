@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     twilio_auth_token: str = ""
     twilio_whatsapp_from: str = "whatsapp:+14155238886"
 
+    # Optional Production Security (leave empty for frictionless hackathon demos)
+    app_admin_password: str = ""
+    rate_limit_per_minute: int = 240
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

@@ -1,7 +1,10 @@
+import hmac
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -70,6 +73,47 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Sliding-window per-IP rate limiter + standard HTTP security headers
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+@app.middleware("http")
+async def security_and_rate_limit_middleware(request: Request, call_next):
+    # Skip health probes so uptime monitors/bootstrap checks never trip rate limits
+    if request.url.path not in ("/", "/api/v1/health"):
+        client_ip = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        window = 60.0
+        bucket = _RATE_BUCKETS[client_ip]
+        while bucket and now - bucket[0] > window:
+            bucket.popleft()
+        if len(bucket) >= settings.rate_limit_per_minute:
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Too many requests. Please wait a moment and try again."},
+            )
+        bucket.append(now)
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
+
+
+def _verify_optional_admin(x_admin_password: str | None) -> None:
+    """Enforce admin password ONLY if APP_ADMIN_PASSWORD is set in env/secrets."""
+    configured = settings.app_admin_password.strip()
+    if not configured:
+        return
+    provided = (x_admin_password or "").strip()
+    if not hmac.compare_digest(provided, configured):
+        raise HTTPException(
+            status_code=403,
+            detail="Admin password required for this action. Enter it in the sidebar or leave APP_ADMIN_PASSWORD unset.",
+        )
+
 app.include_router(leads_router)
 app.include_router(scoring_router)
 app.include_router(followups_router)
@@ -109,6 +153,7 @@ def health_check(db: Session = Depends(get_db)):
         "database": "connected",
         "leads_in_db": lead_count,
         "demo_mode": is_demo_mode(),
+        "admin_protected": bool(settings.app_admin_password.strip()),
         "llm_mode": _active_llm_mode(),
         "ml_model_ready": model_path.exists(),
         "log_file": str(LOG_FILE),
@@ -116,8 +161,13 @@ def health_check(db: Session = Depends(get_db)):
 
 
 @app.post("/api/v1/system/demo-mode", tags=["System"])
-def toggle_demo_mode(payload: DemoModePayload):
+def toggle_demo_mode(
+    payload: DemoModePayload,
+    x_admin_password: str | None = Header(default=None),
+):
     """Enable or disable runtime Demo Mode (safe fallbacks + simulated sends)."""
+    if not payload.enabled:
+        _verify_optional_admin(x_admin_password)
     enabled = set_demo_mode(payload.enabled)
     return {
         "demo_mode": enabled,
@@ -127,8 +177,12 @@ def toggle_demo_mode(payload: DemoModePayload):
 
 
 @app.post("/api/v1/system/reset-demo", tags=["System"])
-def reset_demo_data(db: Session = Depends(get_db)):
+def reset_demo_data(
+    db: Session = Depends(get_db),
+    x_admin_password: str | None = Header(default=None),
+):
     """Re-seed rich 6-month Indian SMB demo data, retrain Random Forest, and refresh reminders."""
+    _verify_optional_admin(x_admin_password)
     try:
         from scripts.seed_data import seed_database
 

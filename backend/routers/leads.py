@@ -6,6 +6,7 @@ import csv
 import io
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy import func, or_
@@ -409,16 +410,25 @@ def _parse_float_budget(val: str) -> float:
         return 0.0
 
 
+MAX_CSV_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB safety limit
+
+
 @router.post("/import-csv", response_model=CSVImportResponse)
 async def import_leads_csv(file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Bulk import leads from CSV with duplicate detection by email and phone."""
-    if not file.filename or not file.filename.lower().endswith(".csv"):
+    safe_name = Path(file.filename or "").name
+    if not safe_name or not safe_name.lower().endswith(".csv"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Please upload a valid .csv file.",
         )
 
     raw_bytes = await file.read()
+    if len(raw_bytes) > MAX_CSV_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="CSV file exceeds the 5 MB security upload limit.",
+        )
     try:
         text = raw_bytes.decode("utf-8-sig")
     except UnicodeDecodeError:

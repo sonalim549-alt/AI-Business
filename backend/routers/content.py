@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
@@ -51,16 +53,25 @@ def list_rag_documents(db: Session = Depends(get_db)):
     return get_rag_status(db)
 
 
+MAX_RAG_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB safety limit
+
+
 @router.post("/rag/documents/upload", status_code=status.HTTP_201_CREATED)
 async def upload_rag_document(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    if not file.filename or not file.filename.lower().endswith((".pdf", ".txt")):
+    safe_name = Path(file.filename or "").name
+    if not safe_name or not safe_name.lower().endswith((".pdf", ".txt")):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Only .pdf and .txt documents are supported for RAG.",
         )
     raw_bytes = await file.read()
+    if len(raw_bytes) > MAX_RAG_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="Document exceeds the 10 MB security upload limit.",
+        )
     try:
-        return ingest_document(db, file.filename, raw_bytes)
+        return ingest_document(db, safe_name, raw_bytes)
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     except Exception as exc:

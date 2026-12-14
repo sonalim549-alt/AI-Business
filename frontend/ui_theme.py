@@ -115,6 +115,16 @@ def render_brand_sidebar() -> dict | None:
             st.caption(f"Run `uvicorn backend.main:app --reload` ({exc})")
             return None
 
+        # Show Admin Passcode box ONLY when APP_ADMIN_PASSWORD is configured (invisible during open hackathon demos)
+        admin_pw = None
+        if health.get("admin_protected"):
+            admin_pw = st.text_input(
+                "🔒 Admin Passcode",
+                type="password",
+                key="global_admin_pw",
+                help="Required only for resetting demo data or disabling Demo Mode.",
+            )
+
         # Global Demo Mode Toggle synced with backend
         backend_demo = bool(health.get("demo_mode", True))
         demo_on = st.toggle(
@@ -128,7 +138,7 @@ def render_brand_sidebar() -> dict | None:
         )
         if demo_on != backend_demo:
             try:
-                api.set_demo_mode(demo_on)
+                api.set_demo_mode(demo_on, admin_password=admin_pw)
                 st.toast(f"Demo Mode {'ON' if demo_on else 'OFF'}")
                 st.rerun()
             except APIError as exc:
@@ -140,7 +150,7 @@ def render_brand_sidebar() -> dict | None:
         if st.button("🔄 Reset Demo Data", width="stretch", key="global_reset_demo_btn"):
             with st.spinner("Resetting 6-month demo data & retraining ML model..."):
                 try:
-                    res = api.reset_demo_data()
+                    res = api.reset_demo_data(admin_password=admin_pw)
                     st.cache_data.clear()
                     st.success(
                         f"Reset complete! {res['leads_seeded']} leads loaded "

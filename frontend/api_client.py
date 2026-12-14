@@ -49,11 +49,13 @@ class APIClient:
     def summary(self) -> dict[str, Any]:
         return self._request("GET", "/summary")
 
-    def set_demo_mode(self, enabled: bool) -> dict[str, Any]:
-        return self._request("POST", "/system/demo-mode", json={"enabled": enabled})
+    def set_demo_mode(self, enabled: bool, admin_password: str | None = None) -> dict[str, Any]:
+        headers = {"X-Admin-Password": admin_password} if admin_password else None
+        return self._request("POST", "/system/demo-mode", json={"enabled": enabled}, headers=headers)
 
-    def reset_demo_data(self) -> dict[str, Any]:
-        return self._request("POST", "/system/reset-demo")
+    def reset_demo_data(self, admin_password: str | None = None) -> dict[str, Any]:
+        headers = {"X-Admin-Password": admin_password} if admin_password else None
+        return self._request("POST", "/system/reset-demo", headers=headers)
 
     # Module 1: Leads
     def get_leads_meta(self) -> dict[str, Any]:
