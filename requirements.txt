@@ -7,7 +7,7 @@ pydantic>=2.10.0
 pydantic-settings>=2.6.0
 python-dotenv>=1.0.1
 python-multipart>=0.0.18
-apscheduler>=3.10.4
+apscheduler>=3.11.3
 
 # Frontend
 streamlit>=1.41.0
