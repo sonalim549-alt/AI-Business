@@ -1,8 +1,8 @@
 # Core Backend
 fastapi>=0.115.0
 uvicorn>=0.32.0
-sqlalchemy==2.0.36; sys_platform == "win32"
-sqlalchemy>=2.0.36; sys_platform != "win32"
+sqlalchemy==2.1.10; sys_platform == "win32"
+sqlalchemy>=2.1.10; sys_platform != "win32"
 pydantic>=2.10.0
 pydantic-settings>=2.6.0
 python-dotenv>=1.0.1
