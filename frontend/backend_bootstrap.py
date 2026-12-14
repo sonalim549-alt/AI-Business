@@ -48,7 +48,7 @@ def _is_local_api(base_url: str) -> bool:
     return host in ("127.0.0.1", "localhost", "0.0.0.0")
 
 
-@st.cache_resource(show_spinner="Starting GrowthPilot AI engine (first boot seeds demo data & ML model)...")
+@st.cache_resource(show_spinner="Starting AI Business Growth Platform engine (first boot seeds demo data & ML model)...")
 def ensure_backend_running(base_url: str) -> dict[str, str]:
     """Ensure FastAPI backend is reachable, starting an embedded server on localhost if needed."""
     _sync_streamlit_secrets_to_env()

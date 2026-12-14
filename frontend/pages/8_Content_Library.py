@@ -12,7 +12,7 @@ from frontend.api_client import APIError, api
 from frontend.ui_theme import render_brand_sidebar
 
 st.set_page_config(
-    page_title="Marketing Library | GrowthPilot AI",
+    page_title="Marketing Library | AI Business Growth Platform",
     page_icon="📚",
     layout="wide",
 )

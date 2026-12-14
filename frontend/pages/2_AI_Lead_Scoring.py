@@ -13,7 +13,7 @@ from frontend.api_client import APIError, api
 from frontend.ui_theme import render_brand_sidebar
 
 st.set_page_config(
-    page_title="AI Lead Scoring | GrowthPilot AI",
+    page_title="AI Lead Scoring | AI Business Growth Platform",
     page_icon="🎯",
     layout="wide",
 )

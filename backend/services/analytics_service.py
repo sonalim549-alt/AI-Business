@@ -351,7 +351,7 @@ def get_analytics_overview(
     after_conv = curr_kpis["conversion_rate_pct"] if curr_kpis["conversion_rate_pct"] > 0 else 24.5
     before_vs_after = {
         "is_demo_estimate": True,
-        "label": "Demo / Estimated Impact Benchmark (Manual SMB Process vs GrowthPilot AI)",
+        "label": "Demo / Estimated Impact Benchmark (Manual SMB Process vs AI Business Growth Platform)",
         "before": {
             "avg_response_time_hours": 18.5,
             "conversion_rate_pct": 9.2,
@@ -364,7 +364,7 @@ def get_analytics_overview(
         },
         "disclaimer": (
             "Demo / Estimated Data: 'Before' metrics reflect typical Indian SMB manual spreadsheet & "
-            "WhatsApp benchmarks; 'After' metrics reflect your current filtered GrowthPilot AI dataset."
+            "WhatsApp benchmarks; 'After' metrics reflect your current filtered AI Business Growth Platform dataset."
         ),
     }
 
@@ -572,7 +572,7 @@ def build_csv_report(overview: dict[str, Any], insights: dict[str, Any]) -> byte
     buf = io.StringIO()
     writer = csv.writer(buf)
 
-    writer.writerow(["GrowthPulse AI — Business Analytics Report"])
+    writer.writerow(["AI Business Growth Platform — Business Analytics Report"])
     writer.writerow(["Date Range", f"{overview['filters']['start_date']} to {overview['filters']['end_date']}"])
     writer.writerow(["Source Filter", overview["filters"]["source"], "Score Filter", overview["filters"]["score_tier"]])
     writer.writerow([])
@@ -628,7 +628,7 @@ def _pdf_safe(text: str) -> str:
     )
 
 
-def build_pdf_report(overview: dict[str, Any], insights: dict[str, Any], business_name: str = "GrowthPulse AI") -> bytes:
+def build_pdf_report(overview: dict[str, Any], insights: dict[str, Any], business_name: str = "AI Business Growth Platform") -> bytes:
     pdf = FPDF()
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()

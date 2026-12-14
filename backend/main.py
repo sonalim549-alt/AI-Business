@@ -45,7 +45,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
-    description="GrowthPilot AI — Capture. Score. Follow up. Grow. Built for Indian SMBs.",
+    description="AI Business Growth Platform — Capture. Score. Follow up. Grow. Built for Indian SMBs.",
     lifespan=lifespan,
 )
 

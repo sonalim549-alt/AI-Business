@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "GrowthPilot AI — Capture. Score. Follow up. Grow."
+    app_name: str = "AI Business Growth Platform — Capture. Score. Follow up. Grow."
     api_host: str = "127.0.0.1"
     api_port: int = 8000
     api_base_url: str = "http://127.0.0.1:8000/api/v1"

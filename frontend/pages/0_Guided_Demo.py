@@ -11,7 +11,7 @@ from frontend.api_client import APIError, api
 from frontend.ui_theme import render_brand_sidebar, safe_page_link
 
 st.set_page_config(
-    page_title="Guided Demo | GrowthPilot AI",
+    page_title="Guided Demo | AI Business Growth Platform",
     page_icon="🎬",
     layout="wide",
 )
@@ -58,7 +58,7 @@ _init_demo_state()
 h_left, h_right = st.columns([3.2, 1.0])
 with h_left:
     st.title("🎬 Guided Demo — One Lead, End-to-End in 6 Clicks")
-    st.caption("Watch GrowthPilot AI take one raw WhatsApp inquiry through Capture → Score → AI Follow-up → Reply → Won → Live Dashboard Update.")
+    st.caption("Watch AI Business Growth Platform take one raw WhatsApp inquiry through Capture → Score → AI Follow-up → Reply → Won → Live Dashboard Update.")
 with h_right:
     if st.button("🔁 Restart Guided Demo", width="stretch"):
         lead_id = st.session_state.get("gd_lead_id")

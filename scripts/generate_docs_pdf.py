@@ -7,7 +7,7 @@ from pathlib import Path
 from fpdf import FPDF
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-OUT_PDF = ROOT_DIR / "docs" / "GrowthPilot_AI_Project_Documentation.pdf"
+OUT_PDF = ROOT_DIR / "docs" / "AI_Business_Growth_Platform_Documentation.pdf"
 
 
 def clean(text: str) -> str:
@@ -33,7 +33,7 @@ class DocPDF(FPDF):
             return
         self.set_font("Helvetica", "I", 8.5)
         self.set_text_color(100, 116, 139)
-        self.cell(0, 6, "GrowthPilot AI (AI Business Growth Platform) - Project Documentation", align="R", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 6, "AI Business Growth Platform - Project Documentation", align="R", new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(226, 232, 240)
         self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
         self.ln(3)
@@ -80,8 +80,8 @@ def generate_pdf() -> Path:
     pdf.rect(0, 0, pdf.w, 46, style="F")
     pdf.set_y(11)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 22)
-    pdf.cell(0, 10, "GrowthPilot AI", align="L", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Helvetica", "B", 20)
+    pdf.cell(0, 10, "AI Business Growth Platform", align="L", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 12)
     pdf.cell(0, 7, "AI-Powered Business Growth & Marketing Automation Platform", align="L", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "I", 10.5)

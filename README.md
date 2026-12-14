@@ -1,4 +1,4 @@
-# 🚀 GrowthPilot AI — AI Business Growth & Marketing Automation Platform
+# 🚀 AI Business Growth Platform — AI-Powered Business Growth & Marketing Automation
 
 > **Capture. Score. Follow up. Grow.**  
 > An end-to-end AI-Powered Business Growth & Marketing Automation Platform engineered for Indian small and medium businesses (SMBs) — showcased for **Real Estate** and **Coaching Institutes**.

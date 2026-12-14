@@ -13,7 +13,7 @@ from frontend.api_client import APIError, api
 from frontend.ui_theme import render_brand_sidebar
 
 st.set_page_config(
-    page_title="Social Media Planner | GrowthPilot AI",
+    page_title="Social Media Planner | AI Business Growth Platform",
     page_icon="📅",
     layout="wide",
 )

@@ -7,7 +7,7 @@ import streamlit as st
 from frontend.api_client import API_BASE_URL, APIError, api
 from frontend.backend_bootstrap import ensure_backend_running
 
-APP_NAME = "GrowthPilot AI"
+APP_NAME = "AI Business Growth Platform"
 TAGLINE = "Capture. Score. Follow up. Grow."
 
 LOGO_SVG = """

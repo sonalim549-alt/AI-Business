@@ -15,7 +15,7 @@ from frontend.api_client import APIError, api
 from frontend.ui_theme import render_brand_sidebar
 
 st.set_page_config(
-    page_title="Analytics Dashboard | GrowthPilot AI",
+    page_title="Analytics Dashboard | AI Business Growth Platform",
     page_icon="📊",
     layout="wide",
 )
@@ -393,7 +393,7 @@ st.divider()
 
 # --- 4. "Before vs After" Demo Impact Panel ---
 bva = data["before_vs_after"]
-st.subheader("⚡ Before vs After GrowthPilot AI (Demo / Estimated Benchmark)")
+st.subheader("⚡ Before vs After AI Business Growth Platform (Demo / Estimated Benchmark)")
 st.warning(f"ℹ️ **{bva['disclaimer']}**")
 
 bva_l, bva_r = st.columns([1.2, 1.4])
@@ -425,9 +425,9 @@ with bva_r:
     bva_df = pd.DataFrame(
         [
             {"Metric": "Avg Response Time (hrs, lower=better)", "Stage": "Before (Manual Est.)", "Value": bva["before"]["avg_response_time_hours"]},
-            {"Metric": "Avg Response Time (hrs, lower=better)", "Stage": "After (GrowthPilot AI)", "Value": bva["after"]["avg_response_time_hours"]},
+            {"Metric": "Avg Response Time (hrs, lower=better)", "Stage": "After (AI Business Growth Platform)", "Value": bva["after"]["avg_response_time_hours"]},
             {"Metric": "Lead Conversion Rate (%)", "Stage": "Before (Manual Est.)", "Value": bva["before"]["conversion_rate_pct"]},
-            {"Metric": "Lead Conversion Rate (%)", "Stage": "After (GrowthPilot AI)", "Value": bva["after"]["conversion_rate_pct"]},
+            {"Metric": "Lead Conversion Rate (%)", "Stage": "After (AI Business Growth Platform)", "Value": bva["after"]["conversion_rate_pct"]},
         ]
     )
     fig_bva = px.bar(
@@ -437,7 +437,7 @@ with bva_r:
         color="Stage",
         barmode="group",
         text="Value",
-        color_discrete_map={"Before (Manual Est.)": "#94a3b8", "After (GrowthPilot AI)": "#10b981"},
+        color_discrete_map={"Before (Manual Est.)": "#94a3b8", "After (AI Business Growth Platform)": "#10b981"},
         title="Demo Benchmark: Manual Process vs AI-Powered Automation",
     )
     fig_bva.update_traces(texttemplate="%{text:.1f}", textposition="outside")
@@ -463,7 +463,7 @@ with ex1:
         st.download_button(
             "⬇️ Download Analytics Report (CSV)",
             data=csv_bytes,
-            file_name="growthpulse_analytics_report.csv",
+            file_name="ai_business_growth_platform_report.csv",
             mime="text/csv",
             width="stretch",
         )
@@ -483,7 +483,7 @@ with ex2:
         st.download_button(
             "⬇️ Download Executive Summary (PDF)",
             data=pdf_bytes,
-            file_name="growthpulse_analytics_summary.pdf",
+            file_name="ai_business_growth_platform_summary.pdf",
             mime="application/pdf",
             type="primary",
             width="stretch",
