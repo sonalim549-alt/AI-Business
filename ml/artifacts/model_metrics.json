@@ -1,0 +1,89 @@
+{
+  "model_type": "RandomForestClassifier (5-Fold CV Tuned, scikit-learn)",
+  "target_label": "Closed Historical Outcomes (Won=1 vs Lost=0)",
+  "leakage_guard": "Trained only on pre-conversion features; 'stage' is strictly excluded from X.",
+  "trained_at": "2026-12-14T04:33:41.599006",
+  "dataset_size": 125,
+  "train_size": 93,
+  "test_size": 32,
+  "won_count": 78,
+  "conversion_rate": 0.624,
+  "cv_accuracy": 0.8807,
+  "accuracy": 0.9688,
+  "precision": 1.0,
+  "recall": 0.95,
+  "roc_auc": 1.0,
+  "best_params": {
+    "n_estimators": 250,
+    "max_depth": 3,
+    "min_samples_leaf": 2,
+    "class_weight": null
+  },
+  "feature_importances": [
+    {
+      "feature": "response_speed_score",
+      "label": "Response Speed",
+      "importance": 0.273
+    },
+    {
+      "feature": "engaged_fast_reply",
+      "label": "Replies x Response Speed",
+      "importance": 0.2202
+    },
+    {
+      "feature": "engagement_norm",
+      "label": "Overall Engagement Index",
+      "importance": 0.1904
+    },
+    {
+      "feature": "intent_x_budget",
+      "label": "Urgency x Budget Fit",
+      "importance": 0.0949
+    },
+    {
+      "feature": "email_opens",
+      "label": "Email Opens",
+      "importance": 0.0511
+    },
+    {
+      "feature": "urgency_score",
+      "label": "Urgency",
+      "importance": 0.0425
+    },
+    {
+      "feature": "replies_count",
+      "label": "Replies Count",
+      "importance": 0.0383
+    },
+    {
+      "feature": "site_visits",
+      "label": "Site Visits / Demo Activity",
+      "importance": 0.0333
+    },
+    {
+      "feature": "source_quality",
+      "label": "Lead Source Quality",
+      "importance": 0.0227
+    },
+    {
+      "feature": "budget_fit_ratio",
+      "label": "Budget Fit",
+      "importance": 0.0219
+    },
+    {
+      "feature": "is_real_estate",
+      "label": "Business Vertical",
+      "importance": 0.0055
+    },
+    {
+      "feature": "demo_or_visit_intent",
+      "label": "Demo / Visit Intent in Message",
+      "importance": 0.0052
+    },
+    {
+      "feature": "contact_completeness",
+      "label": "Contact Info Completeness",
+      "importance": 0.001
+    }
+  ]
+}

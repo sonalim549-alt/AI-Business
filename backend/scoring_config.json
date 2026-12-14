@@ -1,0 +1,45 @@
+{
+  "blend_weights": {
+    "rules": 0.45,
+    "ml": 0.55
+  },
+  "tier_thresholds": {
+    "hot": 70,
+    "warm": 40
+  },
+  "rules_weights": {
+    "budget_fit": 24,
+    "urgency": 20,
+    "source_quality": 16,
+    "engagement": 20,
+    "response_speed": 12,
+    "contact_completeness": 8
+  },
+  "vertical_budget_benchmarks_inr": {
+    "Real Estate": {
+      "min": 2500000,
+      "ideal": 12000000
+    },
+    "Coaching Institute": {
+      "min": 15000,
+      "ideal": 120000
+    }
+  },
+  "urgency_scores": {
+    "High": 1.0,
+    "Medium": 0.55,
+    "Low": 0.15
+  },
+  "source_quality_scores": {
+    "Referral": 1.0,
+    "Walk-in": 0.92,
+    "WhatsApp": 0.80,
+    "Google Ads": 0.72,
+    "Website": 0.68,
+    "Instagram": 0.55,
+    "Facebook Ads": 0.50,
+    "Justdial": 0.42,
+    "CSV": 0.45,
+    "Cold Email": 0.25
+  }
+}

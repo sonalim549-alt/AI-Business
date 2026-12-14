@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+
+# Database & Local Data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+ml/artifacts/rag_index/
+
+# ML Artifacts (keep folder structure)
+ml/artifacts/*.joblib
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
